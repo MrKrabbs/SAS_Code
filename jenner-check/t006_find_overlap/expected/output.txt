@@ -1,0 +1,5 @@
+                                                     A INTERSECT B                 05:54 Monday, November 30, 2026     1
+
+overlap_cnt
+-----------
+          5

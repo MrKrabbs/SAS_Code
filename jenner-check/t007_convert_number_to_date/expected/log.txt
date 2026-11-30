@@ -1,0 +1,111 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* https://sasexamplecode.com/how-to-easily-convert-a-number-to-a-date-in-sas/ */
+5
+6
+7          /* Step 0. Sample Data */
+8          data work.my_ds;
+9              input my_date;
+10             datalines;
+14         ;
+15         run;
+NOTE: DATA WORK.MY_DS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.MY_DS has 3 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         /* Step 1. Convert Numeric to Character */
+18         data work.my_ds;
+19             set work.my_ds;
+20
+21             my_date_char = put(my_date, 8.);
+22         run;
+NOTE: DATA WORK.MY_DS
+
+
+NOTE: There were 3 observations read from the data set WORK.MY_DS.
+NOTE: The data set WORK.MY_DS has 3 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23
+24         proc contents data=work.my_ds varnum;
+25         run;
+NOTE: PROC CONTENTS data=WORK.MY_DS
+
+26
+27         data work.my_ds;
+28             set work.my_ds;
+29
+30             my_date_char = put(my_date, 8.);
+31             sas_date_value = input(my_date_char, yymmdd8.);
+32         run;
+NOTE: DATA WORK.MY_DS
+
+
+NOTE: There were 3 observations read from the data set WORK.MY_DS.
+NOTE: The data set WORK.MY_DS has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33
+34         proc print data=work.my_ds noobs;
+35         run;
+NOTE: PROC PRINT data=WORK.MY_DS
+
+NOTE: PROC PRINT completed: 3 observations printed, 3 variables
+36
+37         data work.my_ds;
+38             set work.my_ds;
+39
+40             my_date_char = put(my_date, 8.);
+41             sas_date_value = input(my_date_char, yymmdd8.);
+42             sas_date_format = sas_date_value;
+43
+44             format sas_date_format yymmdd10.;
+45         run;
+NOTE: DATA WORK.MY_DS
+
+
+NOTE: There were 3 observations read from the data set WORK.MY_DS.
+NOTE: The data set WORK.MY_DS has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46
+47         proc print data=work.my_ds noobs;
+48         run;
+NOTE: PROC PRINT data=WORK.MY_DS
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+49
+50
+51
+52         /***********    below simply shows how we could have done this all in one step */
+53         data work.my_ds;
+54             input my_date;
+55             sas_date = input(put(my_date, 8.), yymmdd8.);
+56             format sas_date yymmdd10.;
+57             datalines;
+61         ;
+62         run;
+NOTE: DATA WORK.MY_DS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.MY_DS has 3 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63
+64         proc print data=work.my_ds noobs;
+65         run;
+NOTE: PROC PRINT data=WORK.MY_DS
+
+NOTE: PROC PRINT completed: 3 observations printed, 2 variables

@@ -1,0 +1,26 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data work.fs_out; length valid 8 name $8; valid=1; name="a"; output; run;
+NOTE: DATA WORK.FS_OUT
+
+
+NOTE: The data set WORK.FS_OUT has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+5
+6          %macro varexist(dsn=class,varname=age);
+7          %local dsid vnum;
+8          %let vnum=0;
+9          %let dsid = %sysfunc(open(&dsn));
+10         %if &dsid %then %do;
+11          %let vnum = %sysfunc(varnum(&dsid,&varname));
+12          %let dsid = %sysfunc(close(&dsid));
+13         %end;
+14         &vnum
+15         %mend varexist;
+16
+17         %if %varexist(dsn=work.fs_out,varname=valid) %then %do; %put 'hello world';%end;
+'hello world'

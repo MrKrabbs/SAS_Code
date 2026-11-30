@@ -1,0 +1,31 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* if you are seeing that your sorts are not sorting properly the root cause of this issue is the OS default sort is not giving you want you want*/
+5          /******************************   below is from sas help and then below that are some code examples of how to implement a sort sequence(sortseq) ***************/
+6
+7          /* SORTSEQ= is a PROC SQL statement option that specifies the sorting sequence for PROC SQL to use when a query contains an ORDER BY clause. Use this option only if you want to use a  */
+8          /* sorting sequence other than your operating environment's default sorting sequence. Possible values include ASCII, EBCDIC, and some languages other than English. For example,  */
+9          /* in an operating environment that supports the EBCDIC sorting sequence, you could use the following option in the PROC SQL statement to set the sorting sequence to EBCDIC: */
+10         /* Beginning with SAS 9.4M3, linguistic collation is supported with the SORTSEQ statement option. For more information, see SORTSEQ=sort-table | LINGUISTIC. */
+11
+12
+13
+14         PROC SQL sortseq=linguistic;
+15         	Create Table testsort  as select make, model from sashelp.cars order by make;
+16         quit;
+NOTE: PROC SQL 
+
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: Table WORK.TESTSORT created.
+NOTE: PROC SQL statement used.
+17
+18         PROC SORT DATA=sashelp.cars SORTSEQ=LINGUISTIC out=WORK.carsSorted;
+19         	by descending Make model;
+20         run;
+NOTE: PROC SORT data=SASHELP.CARS
+
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: The data set WORK.CARSSORTED has 100 observations and 15 variables.
+NOTE: PROC SORT statement used.

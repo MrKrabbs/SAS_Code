@@ -1,0 +1,36 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %let ID_Var=id;
+5          data work.a; do id=1 to 10; output; end; run;
+NOTE: DATA WORK.A
+
+
+NOTE: The data set WORK.A has 10 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+6          data work.b; do id=6 to 15; output; end; run;
+NOTE: DATA WORK.B
+
+
+NOTE: The data set WORK.B has 10 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+7          %let _input1=work.a;
+8          %let _input2=work.b;
+9
+10         /*      This code will find out if we have overlapping records based off of a unique record ID  */
+11         proc sql;
+12            title 'A INTERSECT B';
+13            Create table overlap as select &ID_Var.  from &_input1.
+14            intersect
+15            select  &ID_Var. from &_input2.;
+16            select count(&ID_Var) as overlap_cnt from work.overlap;
+17         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.OVERLAP created.
+NOTE: PROC SQL statement used.

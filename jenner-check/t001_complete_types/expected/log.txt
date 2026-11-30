@@ -1,0 +1,35 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* COMPLETETYPES */
+5          /* creates all possible combinations of class variables even if the combination does not occur in the input data set. */
+6          /* Interaction	The PRELOADFMT option in the CLASS statement ensures that PROC MEANS writes all user-defined format ranges or */
+7          /* values for the combinations of class variables to the output, even when a frequency is zero. */
+8          /* Tip	Using COMPLETETYPES does not increase the memory requirements. */
+9          /* See	Using Preloaded Formats with Class Variables */
+10
+11
+12         data work.cars;
+13         set sashelp.cars;
+14         count=1;
+15         run;
+NOTE: DATA WORK.CARS
+
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: The data set WORK.CARS has 100 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17
+18         proc means data=work.cars n completetypes;
+19         class Drivetrain Origin Type;
+20         var msrp;
+21         freq count;
+22         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+23
