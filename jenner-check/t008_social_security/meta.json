@@ -1,0 +1,7 @@
+{
+  "bundle": "t008_social_security",
+  "source_file": "Create Social Security Numbers",
+  "source_blob_sha": "2d8071d29c53d144828a9fac1d86807cef51205c",
+  "source_commit": "cae75b045e03250c17836710ce7e26340a5ea372",
+  "notes": "Generates random SSN-shaped strings with streaminit/rand; script unchanged."
+}

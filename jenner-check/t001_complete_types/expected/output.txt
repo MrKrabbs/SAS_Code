@@ -1,0 +1,100 @@
+                                                   The Jenner System               05:53 Monday, November 30, 2026     1
+
+                                                  The MEANS Procedure
+
+                             Analysis Variable : MSRP Manufacturer suggested retail price
+
+                                                                                     N
+                           Drive train type    Region of origin    Vehicle type    Obs      N
+                           ------------------------------------------------------------------
+                           All                 Asia                SUV               1      1
+
+                                                                   Sedan             1      1
+
+                                                                   Sports            1      1
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             0      0
+
+                                               Europe              SUV               3      3
+
+                                                                   Sedan             3      3
+
+                                                                   Sports            0      0
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             1      1
+
+                                               USA                 SUV               4      4
+
+                                                                   Sedan             2      2
+
+                                                                   Sports            1      1
+
+                                                                   Truck             2      2
+
+                                                                   Wagon             2      2
+
+                           Front               Asia                SUV               1      1
+
+                                                                   Sedan             9      9
+
+                                                                   Sports            0      0
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             1      1
+
+                                               Europe              SUV               1      1
+
+                                                                   Sedan            16     16
+
+                                                                   Sports            0      0
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             1      1
+
+                                               USA                 SUV               2      2
+
+                                                                   Sedan            20     20
+
+                                                                   Sports            0      0
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             3      3
+
+                           Rear                Asia                SUV               0      0
+
+                                                                   Sedan             2      2
+
+                                                                   Sports            2      2
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             0      0
+
+                                               Europe              SUV               0      0
+
+                                                                   Sedan             5      5
+
+                                                                   Sports            4      4
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             0      0
+
+                                               USA                 SUV               0      0
+
+                                                                   Sedan             8      8
+
+                                                                   Sports            4      4
+
+                                                                   Truck             0      0
+
+                                                                   Wagon             0      0
+                           ------------------------------------------------------------------
+

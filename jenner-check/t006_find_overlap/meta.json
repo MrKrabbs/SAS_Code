@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_find_overlap",
+  "source_file": "SNP_Find overlapping records in two tables.sas",
+  "source_blob_sha": "97956219dfcb9bad723e3be1fa33dfd462f220d7",
+  "source_commit": "cae75b045e03250c17836710ce7e26340a5ea372",
+  "notes": "PROC SQL INTERSECT overlap count; a small mock pair of tables and the macro variables the script expects are prepended."
+}

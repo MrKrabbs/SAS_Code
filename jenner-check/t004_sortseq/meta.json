@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_sortseq",
+  "source_file": "SAS Sorting not working properly.sas",
+  "source_blob_sha": "d52ba9461827b6a1b0fea91ba92cbb3261a80cce",
+  "source_commit": "cae75b045e03250c17836710ce7e26340a5ea372",
+  "notes": "PROC SQL and PROC SORT with SORTSEQ=LINGUISTIC on sashelp.cars; script unchanged."
+}

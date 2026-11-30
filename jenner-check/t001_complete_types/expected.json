@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-30T05:54:36.656853Z",
+  "_captured_run_id": "r_b337ecffb809434daa9c334508838283",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA WORK.CARS",
+    "NOTE: The data set WORK.CARS has 100 observations and 16 variables.",
+    "NOTE: DATA elapsed:",
+    "NOTE: PROC MEANS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
